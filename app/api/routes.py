@@ -1,24 +1,43 @@
 from fastapi import APIRouter, HTTPException
-from app.schemas.summary_schema import(
-    SummaryResponse,
-    SummaryRequest
+
+from app.schemas.summary_schema import (
+    SummaryRequest,
+    SummaryResponse
 )
-from app.services.summarization_service import( SummarizationService)
+
+from app.services.summarization_service import (
+    SummarizationService
+)
+
 
 router = APIRouter()
+
 summarizer = SummarizationService()
-@router.post("/summarize",response_model=SummaryResponse)
-def summarizer_text(request: SummaryRequest):
+
+
+@router.post(
+    "/summarize",
+    response_model=SummaryResponse
+)
+def summarize_text(request: SummaryRequest):
+
     try:
-        summary = summarizer.summarize(
-            request.text
+
+        result = summarizer.summarize(
+            text=request.text,
+            style=request.style
         )
-        return SummaryResponse(
-            summary= summary,
-            status="success"
-        )
-    except Exception:
+
+        return result
+
+    except ValueError:
         raise HTTPException(
-            status_code = 502,
-            detail="Summarization Service Failed !!"
+            status_code=502,
+            detail="Invalid response received from AI model"
+        )
+
+    except RuntimeError:
+        raise HTTPException(
+            status_code=502,
+            detail="AI summarization service unavailable"
         )

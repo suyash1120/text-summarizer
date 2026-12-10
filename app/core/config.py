@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     DEBUG: bool = False
 
     GROQ_API_KEY: str
+    GROQ_MODEL: str
+    MAX_OUTPUT_TOKENS: int = 1000
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -7,7 +7,7 @@ app=FastAPI(
 )
 app.include_router(
     router,
-    prefix="/api.v1",
+    prefix="/api/v1",
     tags=["Summarization"]
 )
 
